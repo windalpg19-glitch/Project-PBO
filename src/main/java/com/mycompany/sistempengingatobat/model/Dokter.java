@@ -1,5 +1,4 @@
-
-package com.mycompany.sistempengingatobat;
+package com.mycompany.sistempengingatobat.model;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +15,10 @@ public class Dokter extends Pengguna implements Pengingat, PengelolaPengingat {
 
     public void tambahJadwal(JadwalMinum jadwal) {
         daftarJadwal.add(jadwal);
+    }
+
+    public List<JadwalMinum> getDaftarJadwal() {
+        return daftarJadwal;
     }
 
     public void tampilkanDaftarJadwal() {

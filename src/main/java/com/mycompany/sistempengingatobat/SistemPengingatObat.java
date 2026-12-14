@@ -15,6 +15,8 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import com.mycompany.sistempengingatobat.model.*;
+
 public class SistemPengingatObat {
     public static void main(String[] args) {
         Pasien pasien = new Pasien("Winda", "OBT001", "Demam");

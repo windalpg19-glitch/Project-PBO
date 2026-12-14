@@ -1,4 +1,4 @@
-package com.mycompany.sistempengingatobat;
+package com.mycompany.sistempengingatobat.model;
 
 // Biar objeknya bisa disimpan ke file (serialization)
 import java.io.Serializable;

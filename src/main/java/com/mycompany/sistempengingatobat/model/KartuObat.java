@@ -1,4 +1,4 @@
-package com.mycompany.sistempengingatobat;
+package com.mycompany.sistempengingatobat.model;
 
 // Sama seperti di Pengguna, dipakai buat serialization
 import java.io.Serializable;

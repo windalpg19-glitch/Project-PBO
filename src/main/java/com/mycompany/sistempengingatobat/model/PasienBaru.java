@@ -1,4 +1,4 @@
-package com.mycompany.sistempengingatobat;
+package com.mycompany.sistempengingatobat.model;
 
 public class PasienBaru extends Pasien {
     private String jenisPerawatan;

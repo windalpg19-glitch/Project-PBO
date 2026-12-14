@@ -1,4 +1,4 @@
-package com.mycompany.sistempengingatobat;
+package com.mycompany.sistempengingatobat.model;
 
 public class Pasien extends Pengguna implements Pengingat {
     protected String nomorPasien;
