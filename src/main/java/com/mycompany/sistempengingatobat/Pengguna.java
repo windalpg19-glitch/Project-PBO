@@ -1,12 +1,12 @@
 package com.mycompany.sistempengingatobat;
 
-// [Praktikum 11 - Langkah 2] Import interface Serializable agar objek bisa diserialisasi
+// Biar objeknya bisa disimpan ke file (serialization)
 import java.io.Serializable;
 
-// [Praktikum 11 - Langkah 2] Pengguna (setara Civitas) mengimplementasikan Serializable,
-// sehingga seluruh turunannya (Pasien, PasienBaru, PasienKhusus, Dokter) ikut dapat diserialisasi
+// Cukup di sini saja kasih Serializable, nanti Pasien, PasienBaru,
+// PasienKhusus, dan Dokter otomatis ikut bisa disimpan
 public abstract class Pengguna implements Serializable {
-    // serialVersionUID = identitas versi class saat proses serialization/deserialization
+    // Semacam nomor versi class, dipakai Java waktu menyimpan dan membaca objek
     private static final long serialVersionUID = 1L;
 
     protected String nama;

@@ -9,6 +9,31 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
         <exec.mainClass>com.mycompany.sistempengingatobat.SistemPengingatObat</exec.mainClass>
+        <!-- [Pertemuan 12] Versi JavaFX (sesuai modul: JavaFX 21.0.2) -->
+        <javafx.version>21.0.2</javafx.version>
     </properties>
-    <name>SistemPengingatObat9-11</name>
+
+    <!-- [Pertemuan 12] Dependency JavaFX Controls: isinya Label, Button, TextField, TextArea -->
+    <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>${javafx.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- [Pertemuan 12] JavaFX Maven Plugin, dipakai buat menjalankan aplikasi GUI.
+                 mainClass menunjuk ke class Main (versi JavaFX) -->
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.mycompany.sistempengingatobat.Main</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -12,9 +12,8 @@ public class Pasien extends Pengguna implements Pengingat {
         this.kartuObat = new KartuObat(nomorPasien);
     }
 
-    // [Praktikum 10 - Langkah 2] Getter nomor pasien (setara getNpm() pada Mahasiswa).
-    // Dipakai sebagai key pada HashMap di SistemPengingatObat.
-    // Pasien tidak perlu "implements Serializable" lagi karena sudah mewarisinya dari Pengguna.
+    // Ini yang dipakai sebagai key di HashMap (setara getNpm() di modul).
+    // Pasien tidak perlu implements Serializable lagi, sudah turun dari Pengguna
     public String getNomorPasien() {
         return nomorPasien;
     }

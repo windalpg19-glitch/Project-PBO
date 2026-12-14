@@ -1,6 +1,6 @@
 package com.mycompany.sistempengingatobat;
 
-// [Praktikum 11 - Langkah 4] Import untuk File I/O, Stream, dan Serialization
+// Import buat baca/tulis file dan serialization
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileInputStream;
@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-// [Praktikum 10 - Langkah 3] Import Collection Framework
+// Import buat ArrayList dan HashMap
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -67,88 +67,81 @@ public class SistemPengingatObat {
             System.out.println();
         }
 
-        // ====================================================================
-        // PRAKTIKUM 10 - COLLECTION FRAMEWORK (ArrayList & HashMap)
-        // ====================================================================
+        // ===== Bagian Collection (ArrayList & HashMap) =====
 
-        // [Praktikum 10 - Langkah 4] Membuat ArrayList untuk menyimpan beberapa objek Pasien
-        // (setara daftarMahasiswa). ArrayList berukuran dinamis dan mempertahankan urutan elemen.
+        // ArrayList buat nampung banyak pasien. Ukurannya bisa nambah/kurang sendiri
         ArrayList<Pasien> daftarPasien = new ArrayList<>();
 
-        // Membuat objek pasien tambahan
+        // Bikin dua pasien tambahan
         Pasien pasien2 = new Pasien("Andi", "OBT004", "Flu");
         Pasien pasien3 = new Pasien("Budi", "OBT005", "Sakit kepala");
 
-        // Menambahkan pasien ke ArrayList dengan add()
-        // (variabel "pasien" sudah dibuat di awal main(), tidak perlu dibuat ulang)
+        // Masukkan ke list pakai add(). Pasien "Winda" sudah dibuat di atas, jadi tinggal dipakai
         daftarPasien.add(pasien);
         daftarPasien.add(pasien2);
         daftarPasien.add(pasien3);
 
-        // [Praktikum 10 - Langkah 5] Menampilkan seluruh data pasien dari ArrayList
+        // Tampilkan semua pasien di list
         System.out.println("\n=== DAFTAR PASIEN ===");
 
-        // for-each membaca setiap objek Pasien di dalam ArrayList
+        // for-each: ambil satu-satu pasien dari list
         for (Pasien p : daftarPasien) {
             p.tampilkanData();
             System.out.println("--------------------");
         }
 
-        // size() menghasilkan jumlah elemen yang tersimpan
+        // size() = jumlah isi list
         System.out.println("Jumlah Pasien: " + daftarPasien.size());
 
-        // [Praktikum 10 - Langkah 6] Membuat HashMap untuk menyimpan data berdasarkan nomor pasien
-        // (setara nilaiMahasiswa). Key = nomor pasien (unik), Value = jumlah minum obat per hari.
+        // HashMap: key = nomor pasien (tidak boleh kembar), value = berapa kali minum obat per hari
         HashMap<String, Integer> jumlahMinumPasien = new HashMap<>();
 
-        // put() memasukkan pasangan key-value
+        // put() = masukkan pasangan key-value
         jumlahMinumPasien.put(pasien.getNomorPasien(), 3);
         jumlahMinumPasien.put(pasien2.getNomorPasien(), 2);
         jumlahMinumPasien.put(pasien3.getNomorPasien(), 1);
 
-        // [Praktikum 10 - Langkah 7] Menampilkan dan memperbarui nilai pada HashMap
+        // Ambil dan ubah data
         System.out.println("\n=== JUMLAH MINUM OBAT PASIEN ===");
 
-        // get() mengambil value berdasarkan key
+        // get() = ambil value lewat key-nya
         System.out.println(
             "Jumlah minum " + pasien.getNama() + ": "
             + jumlahMinumPasien.get(pasien.getNomorPasien()) + " kali/hari"
         );
 
-        // put() dengan key yang sama akan memperbarui value
+        // put() dengan key yang sama = value lama ditimpa (update)
         jumlahMinumPasien.put(pasien.getNomorPasien(), 4);
 
-        // Menampilkan nilai setelah diperbarui
+        // Cek hasil updatenya
         System.out.println(
             "Jumlah minum setelah diperbarui: "
             + jumlahMinumPasien.get(pasien.getNomorPasien()) + " kali/hari"
         );
 
-        // [Praktikum 10 - Langkah 8] Menghapus data dari ArrayList dan HashMap
+        // Hapus data
         System.out.println("\n=== MENGHAPUS DATA ===");
 
-        // remove() pada ArrayList menghapus objek pasien
+        // remove() di list: hapus objek pasiennya
         daftarPasien.remove(pasien3);
 
-        // remove() pada HashMap menghapus pasangan key-value berdasarkan key
+        // remove() di HashMap: hapus berdasarkan key
         jumlahMinumPasien.remove(pasien3.getNomorPasien());
 
-        // Menampilkan jumlah data setelah dihapus
+        // Cek jumlahnya sekarang
         System.out.println("Jumlah pasien sekarang: " + daftarPasien.size());
         System.out.println("Jumlah data minum obat sekarang: " + jumlahMinumPasien.size());
 
-        // ====================================================================
-        // PRAKTIKUM 11 - FILE I/O, STREAM, SERIALIZATION & DESERIALIZATION
-        // ====================================================================
+        // ===== Bagian File I/O & Serialization =====
 
-        // [Praktikum 11 - Langkah 5] Menyimpan data pasien ke file teks
+        // Simpan data pasien ke file teks
         System.out.println("\n=== MENYIMPAN FILE TEKS ===");
 
-        // try-with-resources: BufferedWriter (membungkus FileWriter) otomatis ditutup setelah selesai
+        // try-with-resources: writer otomatis ditutup setelah selesai, jadi tidak perlu close() manual
         try (BufferedWriter writer =
                 new BufferedWriter(new FileWriter("data_pasien.txt"))) {
 
-            // write() menulis teks, newLine() membuat baris baru
+            // write() buat nulis teks, newLine() buat pindah baris
             writer.write("DATA PASIEN");
             writer.newLine();
 
@@ -164,20 +157,20 @@ public class SistemPengingatObat {
             System.out.println("Data berhasil disimpan ke file.");
 
         } catch (IOException e) {
-            // IOException ditangani bila penulisan file gagal
+            // Masuk sini kalau file gagal ditulis
             System.out.println("Gagal menyimpan file: " + e.getMessage());
         }
 
-        // [Praktikum 11 - Langkah 7] Membaca data pasien dari file teks
+        // Baca lagi file yang tadi dibuat
         System.out.println("\n=== MEMBACA FILE TEKS ===");
 
-        // BufferedReader (membungkus FileReader) membaca isi file secara bertahap
+        // BufferedReader baca file baris per baris
         try (BufferedReader reader =
                 new BufferedReader(new FileReader("data_pasien.txt"))) {
 
             String baris;
 
-            // readLine() mengambil satu baris; berhenti saat hasilnya null (akhir file)
+            // readLine() ambil satu baris, kalau null berarti file sudah habis
             while ((baris = reader.readLine()) != null) {
                 System.out.println(baris);
             }
@@ -186,15 +179,15 @@ public class SistemPengingatObat {
             System.out.println("Gagal membaca file: " + e.getMessage());
         }
 
-        // [Praktikum 11 - Langkah 8] Serialization: menyimpan objek Pasien ke file biner
+        // Serialization: simpan seluruh objek Pasien ke file (format biner)
         System.out.println("\n=== SERIALIZATION ===");
 
-        // FileOutputStream = aliran byte ke file, ObjectOutputStream = menulis objek Java
+        // FileOutputStream buat nulis byte ke file, ObjectOutputStream buat ngubah objek jadi byte
         try (ObjectOutputStream output =
                 new ObjectOutputStream(
                     new FileOutputStream("pasien.ser"))) {
 
-            // writeObject() menyimpan objek (beserta KartuObat di dalamnya) ke pasien.ser
+            // writeObject() nyimpen objek pasien (termasuk KartuObat-nya) ke pasien.ser
             output.writeObject(pasien);
 
             System.out.println("Objek pasien berhasil disimpan.");
@@ -203,24 +196,24 @@ public class SistemPengingatObat {
             System.out.println("Gagal menyimpan objek: " + e.getMessage());
         }
 
-        // [Praktikum 11 - Langkah 9] Deserialization: membaca kembali objek Pasien dari file
+        // Deserialization: baca file tadi dan jadikan objek Pasien lagi
         System.out.println("\n=== DESERIALIZATION ===");
 
-        // FileInputStream = aliran byte dari file, ObjectInputStream = mengembalikan data menjadi objek
+        // FileInputStream buat baca byte dari file, ObjectInputStream buat ngubahnya balik jadi objek
         try (ObjectInputStream input =
                 new ObjectInputStream(
                     new FileInputStream("pasien.ser"))) {
 
-            // readObject() mengembalikan Object, sehingga perlu casting ke Pasien
+            // readObject() hasilnya tipe Object, jadi di-casting dulu ke Pasien
             Pasien data = (Pasien) input.readObject();
 
             System.out.println("Objek pasien berhasil dibaca.");
-            // Objek hasil deserialization dapat memakai method seperti objek biasa
+            // Sekarang bisa dipakai kayak objek biasa
             data.tampilkanData();
             data.tampilkanKartuObat();
 
         } catch (IOException | ClassNotFoundException e) {
-            // ClassNotFoundException terjadi bila class objek tidak ditemukan saat dibaca
+            // ClassNotFoundException muncul kalau class-nya tidak ketemu waktu dibaca
             System.out.println("Gagal membaca objek: " + e.getMessage());
         }
     }
